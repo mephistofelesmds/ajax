@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Грейзон — Биография</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-container">
+    <div class="about-container" id="aboutContainer"></div>
+  </div>
+
+  <script>
+    const aboutInfo = {
+      name: "Аякс Вайнейс",
+      role: "второстепенный персонаж · ассистент по сбору данных",
+      avatar: "images/avatar.png",
+      content: `
+        <p><strong>𓏲 ๋࣭ Ꮲ‌‌ⲁύⲟⲏ ‌ⲣ‌‌ⲟ‌‌ⲯ‌‌ⲇ‌‌ⲉ‌‌ⲏ‌υя и Ꮲ‌‌ⲁύⲟⲏ ‌ⲡ‌‌ⲣ‌‌ⲟ‌‌ⲯ‌‌υ‌‌ⲃ‌‌ⲁ‌ⲏυя:</strong> грейзон</p>
+        <p><strong>𓏲 ๋࣭Ꮲᴏᴧ‌‌ь‌‌ ʙ ⲥюⲯⲉⲧ‌‌ⲉ‌‌:</strong> второстепенный персонаж. Ассистент по сбору данных в одной из мелких компаний от корпорации Viri-Tech.</p>
+        <p><strong>𓏲 ๋࣭ 𐌵ᴄᴛᴏᴩия:</strong> Девушка родилась в грейзоне, и всё её детство прошло в атмосфере спокойствия и уюта. Она росла удивительно мягкой и податливой натурой, ведь родители окружали её искренним теплом и заботой. «Надеюсь, так будет всегда», — думала она в те годы, не подозревая о грядущем. Однако в девятнадцать лет идиллия рухнула: вспыхнул крупный конфликт, который стал точкой невозврата. С тяжёлым сердцем, но с твёрдым решением, она собрала вещи и съехала от родителей.</p>
+        <p>Благодаря своему острому уму и прилежанию, она не пропала в жестоком мире. Проявив способности к аналитике, девушка смогла успешно устроиться на работу по сбору данных в одну из компаний, принадлежащих влиятельной корпорации Viri-Tech.</p>
+        <p><strong>𓏲 ๋࣭૦ᱴ‌‌ᱢ‌‌ꤍ‌‌𐌳‌‌ниᴇ:</strong> Молодая девушка двадцати пяти лет, рост 168 см. У неё всегда распущенные фиолетовые волосы, румянец на белой коже. В основном одевается во всё фиолетовое, немного в свободной или слегка открытой одежде. Из-за жаркой погоды приходится терпеть, ведь её костюмы так и хочется надеть.</p>
+        <p><strong>𓏲 ๋࣭ 𐍇𐌳ⲣⲁⲕⲧⲉⲣ:</strong> Очень спокойная и мягкая. Её практически ничто не раздражает — она умеет подстраиваться под всех и сохранять ровное настроение в любой компании. Не любит конфликтов и старается сглаживать углы. В шутку любит говорить: «Выпей магний».</p>
+      `,
+      stats: [
+        {
+          label: "𓏲 ๋࣭ Слабости:",
+          value: "не умеет говорить «нет»",
+          detail: "Из-за этого часто берёт на себя лишнее и соглашается на то, что ей неудобно. Страх — жуки."
+        },
+        {
+          label: "𓏲 ๋࣭ возраст / рост",
+          value: "25 лет · 168 см",
+          detail: "Всегда распущенные фиолетовые волосы, румянец на белой коже. Одевается преимущественно во всё фиолетовое — свободное или слегка открытое."
+        },
+        {
+          label: "𓏲 ๋࣭ работа",
+          value: "сбор данных",
+          detail: "Ассистент по сбору данных в мелкой компании корпорации Viri-Tech. Проявила способности к аналитике и устроилась благодаря острому уму и прилежанию."
+        }
+      ],
+      images: {
+        top: "images/about_top.jpg",
+        bottom: "images/about_bottom.jpg"
+      }
+    };
+
+    function createAboutSection() {
+      const container = document.createElement('div');
+      container.className = 'about-container';
+
+      const topImg = document.createElement('img');
+      topImg.className = 'about-image-strip';
+      topImg.src = aboutInfo.images.top;
+      topImg.alt = 'декоративный баннер сверху';
+      topImg.onerror = function() { this.style.display = 'none'; };
+
+      const aboutCard = document.createElement('div');
+      aboutCard.className = 'about-card';
+
+      const avatarHTML = aboutInfo.avatar
+        ? `<img src="${aboutInfo.avatar}" alt="аватар" class="about-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`
+        : '';
+      const avatarPlaceholder = aboutInfo.avatar
+        ? `<div class="about-avatar-placeholder" style="display:none;">${aboutInfo.name.charAt(0)}</div>`
+        : `<div class="about-avatar-placeholder">${aboutInfo.name.charAt(0)}</div>`;
+
+      const statsHTML = aboutInfo.stats.map((stat, index) => `
+        <div class="stat-btn" data-stat-index="${index}">
+          <div>
+            <span class="stat-label">${stat.label}</span>
+            <span class="stat-value">${stat.value}</span>
+          </div>
+        </div>
+      `).join('');
+
+      aboutCard.innerHTML = `
+        <div class="about-header">
+          ${avatarHTML}
+          ${avatarPlaceholder}
+          <div>
+            <div class="about-name">${aboutInfo.name}</div>
+            <div class="about-role">${aboutInfo.role}</div>
+          </div>
+        </div>
+        <div class="about-content">
+          ${aboutInfo.content}
+        </div>
+        <div class="about-stats" id="aboutStatsContainer">
+          ${statsHTML}
+        </div>
+        <div id="statDetailPanel" style="display: none;"></div>
+      `;
+
+      const bottomImg = document.createElement('img');
+      bottomImg.className = 'about-image-strip';
+      bottomImg.src = aboutInfo.images.bottom;
+      bottomImg.alt = 'декоративный баннер снизу';
+      bottomImg.onerror = function() { this.style.display = 'none'; };
+
+      container.appendChild(topImg);
+      container.appendChild(aboutCard);
+      container.appendChild(bottomImg);
+
+      setTimeout(() => {
+        const statButtons = aboutCard.querySelectorAll('.stat-btn');
+        const detailPanel = aboutCard.querySelector('#statDetailPanel');
+
+        statButtons.forEach(btn => {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const index = parseInt(this.dataset.statIndex);
+            const stat = aboutInfo.stats[index];
+
+            statButtons.forEach(b => b.classList.remove('active-stat'));
+
+            if (detailPanel.style.display === 'block' && detailPanel.dataset.activeIndex == index) {
+              detailPanel.style.display = 'none';
+              detailPanel.dataset.activeIndex = '';
+              return;
+            }
+
+            this.classList.add('active-stat');
+            detailPanel.innerHTML = `
+              <div class="stat-detail-panel">
+                ${stat.detail}
+              </div>
+            `;
+            detailPanel.style.display = 'block';
+            detailPanel.dataset.activeIndex = index;
+
+            const panelContent = detailPanel.querySelector('.stat-detail-panel');
+            if (panelContent) {
+              panelContent.style.animation = 'none';
+              panelContent.offsetHeight;
+              panelContent.style.animation = 'slideDown 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+            }
+          });
+        });
+      }, 100);
+
+      return container;
+    }
+
+    document.getElementById('aboutContainer').appendChild(createAboutSection());
+  </script>
+</body>
+</html>
